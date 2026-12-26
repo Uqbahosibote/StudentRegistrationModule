@@ -14,4 +14,5 @@ CREATE TABLE IF NOT EXISTS students (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP
+    UNIQUE KEY unique_admission_number (admission_number)
 );

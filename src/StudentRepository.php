@@ -16,14 +16,23 @@ function registerStudent(PDO $pdo, array $data): array
          VALUES (?, ?, ?, ?, ?, ?)'
     );
 
-    $statement->execute([
-        trim($data['admission_number']),
-        trim($data['first_name']),
-        trim($data['last_name']),
-        trim($data['date_of_birth']),
-        trim($data['gender']),
-        trim($data['course']),
-    ]);
+    try {
+        $statement->execute([
+            trim($data['admission_number']),
+            trim($data['first_name']),
+            trim($data['last_name']),
+            trim($data['date_of_birth']),
+            trim($data['gender']),
+            trim($data['course']),
+        ]);
+    } catch (PDOException $e) {
+        // 1062 is MySQL's code for a duplicate value
+        if (($e->errorInfo[1] ?? null) === 1062) {
+            return ['admission_number' => 'Admission number already exists.'];
+        }
+
+        throw $e;
+    }
 
     return [];
 }

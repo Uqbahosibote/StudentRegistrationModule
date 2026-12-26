@@ -52,4 +52,19 @@ final class RegistrationTest extends TestCase
         $this->assertArrayHasKey('first_name', registerStudent($this->pdo, $this->student));
         $this->assertSame(0, $this->countSaved());
     }
+
+    public function testDuplicateAdmissionNumberIsRejected(): void
+    {
+        $this->assertSame([], registerStudent($this->pdo, $this->student));
+        $this->assertArrayHasKey('admission_number', registerStudent($this->pdo, $this->student));
+        $this->assertSame(1, $this->countSaved());
+    }
+
+    public function testDuplicateIsRejectedDespiteCaseAndSpaces(): void
+    {
+        registerStudent($this->pdo, $this->student);
+        $this->student['admission_number'] = '  test-only-001  ';
+
+        $this->assertArrayHasKey('admission_number', registerStudent($this->pdo, $this->student));
+    }
 }
