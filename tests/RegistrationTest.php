@@ -1,0 +1,55 @@
+<?php
+
+use PHPUnit\Framework\TestCase;
+
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../src/StudentRepository.php';
+
+final class RegistrationTest extends TestCase
+{
+    private PDO $pdo;
+
+    private array $student = [
+        'admission_number' => 'TEST-ONLY-001',
+        'first_name' => 'Ada',
+        'last_name' => 'Obi',
+        'date_of_birth' => '2005-03-14',
+        'gender' => 'Female',
+        'course' => 'Computer Science',
+    ];
+
+    protected function setUp(): void
+    {
+        $this->pdo = getConnection();
+        $this->pdo->beginTransaction();
+    }
+
+    protected function tearDown(): void
+    {
+        $this->pdo->rollBack(); // undo anything the test saved
+    }
+
+    private function countSaved(): int
+    {
+        $statement = $this->pdo->prepare(
+            'SELECT COUNT(*) FROM students WHERE admission_number = ?'
+        );
+        $statement->execute([$this->student['admission_number']]);
+
+        return (int) $statement->fetchColumn();
+    }
+
+    public function testValidStudentIsSaved(): void
+    {
+        $this->assertSame([], registerStudent($this->pdo, $this->student));
+        $this->assertSame(1, $this->countSaved());
+    }
+
+    public function testInvalidStudentIsNotSaved(): void
+    {
+        $this->student['first_name'] = '';
+
+        $this->assertArrayHasKey('first_name', registerStudent($this->pdo, $this->student));
+        $this->assertSame(0, $this->countSaved());
+    }
+}
