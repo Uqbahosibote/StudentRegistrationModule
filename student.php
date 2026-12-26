@@ -38,7 +38,9 @@ $labels = [
             </p>
         <?php endforeach; ?>
     <?php endif; ?>
-
+<?php if ($student): ?>
+    <p><a href="edit.php?id=<?= (int) $student['id'] ?>">Edit student</a></p>
+<?php endif; ?>
     <p><a href="students.php">Back to students</a></p>
 </body>
 </html>

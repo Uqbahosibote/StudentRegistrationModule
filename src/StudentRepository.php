@@ -50,3 +50,38 @@ function getStudent(PDO $pdo, int $id): ?array
 
     return $statement->fetch() ?: null;
 }
+
+function updateStudent(PDO $pdo, int $id, array $data): array
+{
+    $existing = getStudent($pdo, $id);
+
+    if (!$existing) {
+        return ['id' => 'Student not found.'];
+    }
+
+    // Always keep the original admission number
+    $data['admission_number'] = $existing['admission_number'];
+
+    $errors = validateStudent($data);
+
+    if ($errors) {
+        return $errors;
+    }
+
+    $statement = $pdo->prepare(
+        'UPDATE students
+         SET first_name = ?, last_name = ?, date_of_birth = ?, gender = ?, course = ?
+         WHERE id = ?'
+    );
+
+    $statement->execute([
+        trim($data['first_name']),
+        trim($data['last_name']),
+        trim($data['date_of_birth']),
+        trim($data['gender']),
+        trim($data['course']),
+        $id,
+    ]);
+
+    return [];
+}
