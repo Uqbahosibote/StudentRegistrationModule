@@ -36,3 +36,17 @@ function registerStudent(PDO $pdo, array $data): array
 
     return [];
 }
+
+function getStudents(PDO $pdo): array
+{
+    return $pdo->query('SELECT * FROM students ORDER BY last_name, first_name')
+               ->fetchAll();
+}
+
+function getStudent(PDO $pdo, int $id): ?array
+{
+    $statement = $pdo->prepare('SELECT * FROM students WHERE id = ?');
+    $statement->execute([$id]);
+
+    return $statement->fetch() ?: null;
+}

@@ -67,4 +67,29 @@ final class RegistrationTest extends TestCase
 
         $this->assertArrayHasKey('admission_number', registerStudent($this->pdo, $this->student));
     }
+
+    public function testRegisteredStudentCanBeRetrieved(): void
+    {
+        registerStudent($this->pdo, $this->student);
+        $id = (int) $this->pdo->lastInsertId();
+
+        $saved = getStudent($this->pdo, $id);
+
+        $this->assertSame('TEST-ONLY-001', $saved['admission_number']);
+        $this->assertSame('Ada', $saved['first_name']);
+    }
+
+    public function testUnknownStudentReturnsNull(): void
+    {
+        $this->assertNull(getStudent($this->pdo, 0));
+    }
+
+    public function testStudentListIncludesRegisteredStudent(): void
+    {
+        registerStudent($this->pdo, $this->student);
+
+        $numbers = array_column(getStudents($this->pdo), 'admission_number');
+
+        $this->assertContains('TEST-ONLY-001', $numbers);
+    }
 }
