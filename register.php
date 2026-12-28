@@ -1,8 +1,10 @@
 <?php
+// Registration page: shows the form and saves a new student.
 
 require __DIR__ . '/config/database.php';
 require __DIR__ . '/src/StudentRepository.php';
 
+// Field names and the labels shown on the form
 $fields = [
     'admission_number' => 'Admission number',
     'first_name' => 'First name',
@@ -11,18 +13,20 @@ $fields = [
     'gender' => 'Gender',
     'course' => 'Course',
 ];
-$old = array_fill_keys(array_keys($fields), '');
+$old = array_fill_keys(array_keys($fields), ''); // values to refill the form
 $errors = [];
 
+// Runs only when the form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($old as $field => $value) {
         $input = $_POST[$field] ?? '';
-        $old[$field] = is_string($input) ? $input : '';
+        $old[$field] = is_string($input) ? $input : ''; // accept text only
     }
 
     $errors = registerStudent(getConnection(), $old);
 
     if (!$errors) {
+        // Redirect so refreshing the page doesn't submit the form again
         header('Location: register.php?success=1');
         exit;
     }
@@ -33,6 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Register Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
     <h1>Register Student</h1>

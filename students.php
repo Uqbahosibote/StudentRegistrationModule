@@ -1,4 +1,5 @@
 <?php
+// Student list page: shows every registered student.
 
 require __DIR__ . '/config/database.php';
 require __DIR__ . '/src/StudentRepository.php';
@@ -10,6 +11,8 @@ $students = getStudents(getConnection());
 <head>
     <meta charset="UTF-8">
     <title>Students</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
     <h1>Students</h1>
@@ -24,6 +27,7 @@ $students = getStudents(getConnection());
                 <th>Course</th>
                 <th>Action</th>
             </tr>
+            <?php // htmlspecialchars() stops typed text running as code ?>
             <?php foreach ($students as $student): ?>
                 <tr>
                     <td><?= htmlspecialchars($student['admission_number']) ?></td>

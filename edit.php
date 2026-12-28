@@ -1,4 +1,5 @@
 <?php
+// Edit page: loads a student into a form and saves the changes.
 
 require __DIR__ . '/config/database.php';
 require __DIR__ . '/src/StudentRepository.php';
@@ -7,11 +8,13 @@ $pdo = getConnection();
 $id = (int) ($_GET['id'] ?? 0);
 $student = getStudent($pdo, $id);
 
+// Nothing to edit if the student doesn't exist
 if (!$student) {
     http_response_code(404);
     exit('Student not found.');
 }
 
+// Admission number is left out because it cannot be edited
 $labels = [
     'first_name' => 'First name',
     'last_name' => 'Last name',
@@ -21,6 +24,7 @@ $labels = [
 ];
 $errors = [];
 
+// Runs only when the changes are submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($labels as $field => $label) {
         $input = $_POST[$field] ?? '';
@@ -40,6 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Edit Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
     <h1>Edit Student</h1>
