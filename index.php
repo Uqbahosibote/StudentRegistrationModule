@@ -1,27 +1,26 @@
-<?php // Welcome page with links to the main actions. ?>
+<?php // Welcome page: introduces the portal and links to the main actions. ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome | Student Registration</title>
+    <title>Welcome | Student Portal</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <p class="date"><?= date('l, d F Y') ?></p>
-    <h1>Welcome to Student Registration</h1>
-    <p>Keep every student record accurate and easy to find.</p>
+    <?php include __DIR__ . '/includes/sidebar.php'; ?>
 
-    <div class="actions">
+    <header class="hero">
+        <h1>Every student, on record 🎓</h1>
+        <p>Register new students, find their details and keep them up to date.</p>
         <a class="button" href="register.php">Register a student</a>
         <a class="button secondary" href="students.php">View students</a>
-    </div>
+    </header>
 
-    <h2>How it works</h2>
-    <ol class="steps">
-        <li><strong>Register</strong> a student with their admission number and details.</li>
-        <li><strong>Find</strong> the student in the list and open their record.</li>
-        <li><strong>Update</strong> their details when something changes.</li>
-    </ol>
+    <div class="tiles">
+        <div class="tile"><h2>📝 Register</h2><p>Add a student in one simple form.</p></div>
+        <div class="tile"><h2>🔍 View</h2><p>See the list and open any record.</p></div>
+        <div class="tile"><h2>✏️ Update</h2><p>Correct or change details anytime.</p></div>
+    </div>
 </body>
 </html>

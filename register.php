@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+    <?php include __DIR__ . '/includes/sidebar.php'; ?>
     <h1>Register Student</h1>
 
     <?php if (isset($_GET['success'])): ?>

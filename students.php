@@ -15,6 +15,7 @@ $students = getStudents(getConnection());
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+    <?php include __DIR__ . '/includes/sidebar.php'; ?>
     <h1>Students</h1>
 
     <?php if (!$students): ?>
