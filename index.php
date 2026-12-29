@@ -3,14 +3,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Student Registration</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome | Student Registration</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <h1>Student Registration Module</h1>
-    <p>Today is <?php echo date('d M Y'); ?></p>
-    <p><a href="register.php">Register a student</a></p>
-    <p><a href="students.php">View students</a></p>
+    <p class="date"><?= date('l, d F Y') ?></p>
+    <h1>Welcome to Student Registration</h1>
+    <p>Keep every student record accurate and easy to find.</p>
+
+    <div class="actions">
+        <a class="button" href="register.php">Register a student</a>
+        <a class="button secondary" href="students.php">View students</a>
+    </div>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+        <li><strong>Register</strong> a student with their admission number and details.</li>
+        <li><strong>Find</strong> the student in the list and open their record.</li>
+        <li><strong>Update</strong> their details when something changes.</li>
+    </ol>
 </body>
 </html>
