@@ -1,85 +1,85 @@
-:root {
-    --ink: #14284b;
-    --blue: #2447a8;
-    --gold: #e8b23a;
-    --paper: #ffffff;
-    --mist: #edf1f8;
-    --line: #d5ddea;
-}
-
 * { box-sizing: border-box; }
 
 body {
     max-width: 52rem;
-    margin: 2.5rem auto;
+    margin: 2rem auto;
     padding: 2rem clamp(1.25rem, 5vw, 3rem);
     font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-    border-top: 8px solid var(--ink);
-    box-shadow: 0 0 0 100vmax var(--mist);
-    clip-path: inset(0 -100vmax);
+    color: #231a4d;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 0 0 100vmax #6d28d9;
+    clip-path: inset(0 -100vmax round 18px);
 }
 
-h1, h2 { font-family: Georgia, serif; line-height: 1.2; }
-h1 { margin-top: 0; padding-bottom: .75rem; border-bottom: 3px solid var(--gold); }
-a { color: var(--blue); font-weight: 600; }
+html {
+    min-height: 100%;
+    background: linear-gradient(135deg, #6d28d9, #db2777, #f97316) fixed;
+}
 
-label { font-weight: 600; }
+h1 {
+    margin-top: 0;
+    padding: 1.25rem 1.5rem;
+    color: #fff;
+    background: linear-gradient(90deg, #4f46e5, #db2777);
+    border-radius: 12px;
+}
+
+h2 { color: #6d28d9; }
+a { color: #6d28d9; font-weight: 600; }
+label { font-weight: 600; color: #4f46e5; }
 
 input, select {
     width: 100%;
     margin-top: .25rem;
     padding: .7rem .8rem;
     font: inherit;
-    color: var(--ink);
-    border: 1px solid #9aa8c2;
-    border-radius: 6px;
-    background: var(--paper);
+    border: 2px solid #c4b5fd;
+    border-radius: 8px;
+    background: #faf8ff;
 }
 
 button, .button {
     display: inline-block;
-    padding: .75rem 1.5rem;
-    font: 600 1rem "Segoe UI", Arial, sans-serif;
+    padding: .8rem 1.6rem;
+    font: 700 1rem "Segoe UI", Arial, sans-serif;
     color: #fff;
-    background: var(--ink);
-    border: 2px solid var(--ink);
-    border-radius: 6px;
+    background: #db2777;
+    border: 0;
+    border-radius: 999px;
     text-decoration: none;
     cursor: pointer;
 }
 
-button:hover, .button:hover { background: var(--blue); border-color: var(--blue); }
-.button.secondary { color: var(--ink); background: var(--paper); }
-.button.secondary:hover { color: #fff; background: var(--blue); }
+.button.secondary { background: #0f766e; }
+button:hover, .button:hover { filter: brightness(1.15); }
 
 input:focus, select:focus, button:focus-visible, a:focus-visible {
-    outline: 3px solid var(--gold);
+    outline: 3px solid #f59e0b;
     outline-offset: 2px;
 }
 
-/* Success and error messages */
 p[style*="green"], p[style*="red"] {
     padding: .7rem 1rem;
-    border-left: 5px solid currentColor;
-    background: #f0f8f1;
+    border-radius: 8px;
+    background: #dcfce7;
 }
-p[style*="red"] { background: #fdf0f0; }
+p[style*="red"] { background: #fee2e2; }
 
 table { width: 100%; border-collapse: collapse; border: 0; }
-th, td { padding: .75rem; text-align: left; border: 0; border-bottom: 1px solid var(--line); }
-th { color: #fff; background: var(--ink); }
-tr:nth-child(even) td { background: #f6f8fc; }
+th, td { padding: .75rem; text-align: left; border: 0; }
+th { color: #fff; background: #4f46e5; }
+tr:nth-child(even) td { background: #f3e8ff; }
+tr:nth-child(odd) td { background: #fdf2f8; }
 
-/* Welcome page */
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 2.5rem; }
-.steps { padding-left: 1.25rem; }
-.steps li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
-.date { color: #53627f; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 2rem; }
+.steps { list-style-position: inside; padding: 0; }
+.steps li { margin-bottom: .75rem; padding: 1rem; border-radius: 10px; }
+.steps li:nth-child(1) { background: #ede9fe; border-left: 8px solid #6d28d9; }
+.steps li:nth-child(2) { background: #fce7f3; border-left: 8px solid #db2777; }
+.steps li:nth-child(3) { background: #ffedd5; border-left: 8px solid #f97316; }
 
 @media (max-width: 36rem) {
-    body { margin: 0 auto; }
+    body { margin: .5rem; }
     table { display: block; overflow-x: auto; }
-    .button { width: 100%; text-align: center; }
 }
